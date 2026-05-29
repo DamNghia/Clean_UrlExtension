@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        body {
+            width: 300px;
+            padding: 15px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .stats-container {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .stat-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .stat-value {
+            font-size: 18px;
+            font-weight: bold;
+            color: #FFD700;
+        }
+        
+        .button-container {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-reset {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+        
+        .btn-reset:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-1px);
+        }
+        
+        .btn-refresh {
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+        }
+        
+        .btn-refresh:hover {
+            background: white;
+            transform: translateY(-1px);
+        }
+        
+        .features {
+            margin-top: 15px;
+            font-size: 12px;
+            opacity: 0.8;
+            text-align: center;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 8px 0 0 0;
+        }
+        
+        .feature-list li {
+            margin-bottom: 3px;
+        }
+        
+        .feature-list li:before {
+            content: "✓ ";
+            color: #90EE90;
+            font-weight: bold;
+        }
+        
+        .status {
+            text-align: center;
+            font-size: 12px;
+            margin-top: 10px;
+            padding: 8px;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .icon {
+            display: inline-block;
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔗 Universal URL Cleaner</h1>
+    </div>
+    
+    <div class="stats-container">
+        <div class="stat-item">
+            <span class="stat-label">
+                <span class="icon">🧹</span>URLs Cleaned
+            </span>
+            <span class="stat-value" id="cleanedCount">-</span>
+        </div>
+        
+        <div class="stat-item">
+            <span class="stat-label">
+                <span class="icon">🌐</span>Current Site
+            </span>
+            <span class="stat-value" id="currentSite">-</span>
+        </div>
+        
+        <div class="stat-item">
+            <span class="stat-label">
+                <span class="icon">⚡</span>Status
+            </span>
+            <span class="stat-value" id="status">Active</span>
+        </div>
+    </div>
+    
+    <div class="button-container">
+        <button class="btn btn-reset" id="resetBtn">
+            🔄 Reset Count
+        </button>
+        <button class="btn btn-refresh" id="refreshBtn">
+            ↻ Refresh Page
+        </button>
+    </div>
+    
+    <div class="features">
+        <strong>Features:</strong>
+        <ul class="feature-list">
+            <li>Removes tracking parameters</li>
+            <li>Fixes spaced/obfuscated domains</li>
+            <li>Cleans text URLs in content</li>
+            <li>Real-time link cleaning</li>
+            <li>Preserves functionality</li>
+        </ul>
+    </div>
+    
+    <div class="status" id="statusMessage">
+        Extension is running and cleaning URLs automatically
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

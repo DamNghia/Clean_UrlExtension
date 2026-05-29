@@ -1,0 +1,101 @@
+{
+  "manifest_version": 3,
+  "name": "Universal URL Cleaner",
+  "version": "2.3.0",
+  "description": "Removes tracking parameters and fixes obfuscated URLs across multiple platforms. Auto-trims spaced URLs and cleans text URLs in content.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "webNavigation",
+    "webRequest",
+    "tabs"
+  ],
+  "host_permissions": [
+    "*://*.facebook.com/*",
+    "*://*.messenger.com/*",
+    "*://*.m.me/*",
+    "*://*.x.com/*",
+    "*://*.twitter.com/*",
+    "*://*.instagram.com/*",
+    "*://*.pixiv.net/*",
+    "*://*.danbooru.donmai.us/*",
+    "*://*.gelbooru.com/*",
+    "*://*.safebooru.org/*",
+    "*://*.rule34.xxx/*",
+    "*://*.e621.net/*",
+    "*://*.e926.net/*",
+    "*://*.google.com/*",
+    "*://*.google.com.vn/*",
+    "<all_urls>"
+  ],
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.facebook.com/*",
+        "*://*.messenger.com/*",
+        "*://*.m.me/*",
+        "*://*.x.com/*",
+        "*://*.twitter.com/*",
+        "*://*.instagram.com/*",
+        "*://*.pixiv.net/*",
+        "*://*.danbooru.donmai.us/*",
+        "*://*.gelbooru.com/*",
+        "*://*.safebooru.org/*",
+        "*://*.rule34.xxx/*",
+        "*://*.e621.net/*",
+        "*://*.e926.net/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "*://*.google.com/search*",
+        "*://*.google.com.vn/search*"
+      ],
+      "js": ["google-search.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    },
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "exclude_matches": [
+        "*://accounts.google.com/*",
+        "*://*.google.com/accounts/*",
+        "*://*.google.com/signin*",
+        "*://*.google.com/o/oauth2/*",
+        "*://*.google.com/ServiceLogin*",
+        "*://*.google.com/logout*",
+        "*://*.google.com/checkpoint/*",
+        "*://*.google.com/challenge/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Universal URL Cleaner - Clean URLs & Fix Domains",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["*.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
